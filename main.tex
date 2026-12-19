@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.95in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The book Ramsey number R(B64,B65) is 259},pdfauthor={Juan Luis Linares O.}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\LARGE The book Ramsey number \(R(B_{64},B_{65})\) is \(259\)}\\[10pt]
+{\large Juan Luis Linares O.}\\[3pt]
+19 December 2026
+\end{center}
+\begin{abstract}
+We give a red--blue coloring of the edges of \(K_{258}\) in which
+each red edge lies in at most 63 red triangles and each blue edge
+in at most 64 blue triangles. The construction uses two circulant
+blocks of order \(129=3\cdot43\). Its verification reduces to 64
+integer inequalities. Together with the upper bound of Rousseau and
+Sheehan this determines \(R(B_{64},B_{65})\).
+\end{abstract}
+
+\section{The result and the upper bound}
+A book \(B_k\) consists of \(k\) triangles sharing an edge, called the spine.
+Copies need not be induced. Thus a red edge is the spine of a red
+\(B_k\) precisely when its endpoints have at least \(k\) common red neighbors.
+The Ramsey number \(R(B_s,B_t)\) is the least \(N\) such that every
+red--blue edge coloring of \(K_N\) contains a red \(B_s\) or a blue \(B_t\).
+
+\begin{theorem}
+\(R(B_{64},B_{65})=259\).
+\end{theorem}
+
+This is the case \(n=65\) of the question whether
+\(R(B_{n-1},B_n)=4n-1\) for all \(n\). We use a two-block construction
+of the type studied by Wesley~\cite{W} and Chung and Wesley~\cite{CW}.
+The table in Appendix A of the latter preprint lists \(n=65\) as open
+in version 1. We treat this single value of \(n\).
+
+\paragraph{Upper bound.}
+Rousseau and Sheehan~\cite{RS} proved \(R(B_{n-1},B_n)\leq 4n-1\).
+For completeness, suppose a coloring of \(K_{259}\) avoids both books.
+Write \(d_v\) for the red degree of \(v\) and \(M\) for the number of
+monochromatic triangles. Each nonmonochromatic triangle has exactly two
+vertices incident with edges of both colors within that triangle. Hence
+\[
+ M=\binom{259}{3}-\frac12\sum_v d_v(258-d_v).
+\]
+Each red edge lies in at most 63 red triangles and each blue edge in
+at most 64 blue triangles. Counting incidences with spines gives
+\[
+ 3M\leq 64\binom{259}{2}-\frac12\sum_v d_v .
+\]
+Substitution and multiplication by two give
+\[
+ \sum_v(d_v-129)(3d_v-386)\leq 0 .
+\]
+Each summand is nonnegative for integral \(d_v\), with equality only at
+\(129\). This forces the red degree sum to be \(259\cdot129\), which is odd,
+contradicting the handshaking lemma.
+
+\section{A certificate on 258 vertices}
+Let \(G=\Z/129\Z\), with residues represented by \(0,\ldots,128\).
+Use the following sets, where \(\pm S=S\cup(-S)\).
+\begin{align*}
+ A=\pm\{&3,5,6,8,10,11,13,16,17,22,23,26,28,30,31,32,\\
+         &35,38,39,40,42,46,47,48,49,50,51,52,53,57,59,63\},\\
+ B=\{&1,5,6,7,10,12,13,15,16,19,24,25,27,29,30,31,\\
+     &32,33,34,35,36,37,41,42,44,45,46,49,50,51,52,56,\\
+     &57,58,59,61,62,63,64,65,73,74,79,83,87,88,91,95,\\
+     &97,99,100,102,103,106,107,109,110,111,113,120,121,123,126,128\}.
+\end{align*}
+Both sets have size 64. Put \(D=G\setminus(A\cup\{0\})\).
+On \(\{0,1\}\times G\), color an edge red exactly under the rule below.
+All remaining edges are blue.
+\[
+\begin{array}{c|c}
+\text{Endpoints}&\text{Condition for red}\\ \hline
+(0,x),(0,y)& y-x\in A\\
+(1,x),(1,y)& y-x\in D\\
+(0,x),(1,y)& y-x\in B
+\end{array}
+\]
+The first two rules are symmetric. The last is oriented from block 0
+to block 1, regardless of the order in which the endpoints are given.
+Every vertex has red degree \(64+64=128\).
+For a blue edge, the two sets of red neighbors each have size 128
+among the other 256 vertices. Inclusion--exclusion shows that its
+common blue and common red neighbor counts are equal.
+
+\paragraph{Edges between blocks.}
+Write \(a,b\) for the indicators of \(A,B\). By translation consider
+\((0,0),(1,s)\). The number of common red neighbors is
+\[
+ \sum_{t\in G} a(t)b(s-t)+\sum_{t\in G} b(t)\ind_D(t-s)
+ =64-b(s).
+\]
+Indeed, expanding \(\ind_D=1-\ind_{\{0\}}-a\) cancels the two
+convolutions since \(a(-t)=a(t)\). This gives exactly 63 pages
+for a red spine and 64 for a blue spine.
+
+\paragraph{Edges within blocks.}
+Put \(C_X(d)=\sum_{t\in G}\ind_X(t)\ind_X(t+d)\) and, for \(d\ne0\), set
+\[
+ u(d)=64-a(d)-C_A(d)-C_B(d).
+\]
+Expanding \(C_D\) gives \(C_D(d)=C_A(d)+2a(d)-1\).
+The common red neighbor counts in blocks 0 and 1 are therefore
+\(64-a(d)-u(d)\) and \(63+a(d)-u(d)\), respectively.
+For either block the same-color page count is \(63-u(d)\) on a red
+edge and \(64-u(d)\) on a blue edge. It remains to check \(u(d)\geq0\).
+
+\section{The finite check and the search}
+Since \(u(-d)=u(d)\), just 64 values suffice. The following pseudocode
+uses membership indicators taking values in \(\{0,1\}\).
+\begin{verbatim}
+for d = 1,...,64:
+    u[d] = 64 - [d in A]
+    for X in (A,B):
+        for t in X:
+            u[d] = u[d] - [(t+d) mod 129 in X]
+\end{verbatim}
+The entries below are in increasing order of \(d\) within each row.
+\[
+\begin{array}{c|*{16}{c}}
+d &\multicolumn{16}{c}{u(d)}\\ \hline
+ 1\text{--}16&0&1&0&1&1&0&0&0&0&1&0&1&1&1&1&1\\
+17\text{--}32&0&0&0&0&0&0&2&0&1&1&1&0&0&1&1&0\\
+33\text{--}48&0&2&1&1&1&0&0&0&1&1&0&2&0&0&0&0\\
+49\text{--}64&0&0&0&1&0&0&0&2&0&0&1&1&0&1&1&0
+\end{array}
+\]
+All entries are nonnegative. Thus the coloring avoids both books,
+proving \(R(B_{64},B_{65})\geq259\) and completing the proof.
+As a check, the values \(0,1,2\) occur \(36,24,4\) times, respectively.
+Each distance contributes 129 spines of each color across the two
+interiors. Including the between-block edges, the full census is
+\[
+\begin{array}{c|rrrr|r}
+\text{Pages}&61&62&63&64&\text{Edges}\\ \hline
+\text{Red}&516&3096&12900&0&16512\\
+\text{Blue}&0&516&3096&13029&16641
+\end{array}
+\]
+
+\paragraph{Search.}
+The set \(A\) was produced and selected with S1N, the author's own
+software system: a generator of symmetric 64-sets, followed by a
+Fourier-based score that estimates how many admissible \(B\) exist.
+The set above ranked first. With \(A\) fixed, a GPU tabu search exchanged
+one member of \(B\) with one nonmember at a time. Write \(s_d=-u(d)\),
+\(E=\sum_{d=1}^{64}\max(0,s_d)\) and \(Q=\sum_{d=1}^{64}s_d^2\).
+The move score was \(16(8E+Q)+2\sum_{d=1}^{64}w_ds_d\).
+The last term rewards slack at selected distances. The weights were
+computed with S1N from a Gaussian counting model, with the sign of the
+deviation reversed. The winning setting, labeled \(-18\), used:
+\begin{verbatim}
+ 0 13 13  0  0 13 13  0 13 13 51  0 34  0  0 13
+34 13 51 34 13 13  0 13 34  0 34  0 34  0 51  0
+ 0 34 13 51  0  0  0 87 77 34 51 34  0 13  0 65
+13  0  0 13 13 13 51 34  0  0 51 34 13  0 34  0
+\end{verbatim}
+The certificate has \(E=0\) and \(Q=40\). Checking it requires only
+the sets of Section 2. The accompanying files give the sets, the red graph
+in graph6 format and two independent programs that examine all
+\(33{,}153\) edges directly.
+
+\small
+\paragraph{Tools and computational assistance.}
+S1N (Sistema Uno Num\'erico) and its balanced-ternary language S1N-PROG
+are the author's own system, not yet public. They were used to generate
+and rank the sets \(A\), to compute the weights and to recount all triangles.
+The search for \(B\) ran in a CUDA tabu engine on an NVIDIA L4.
+Claude assisted with the scoring rule and verification. Gemini assisted
+with the GPU search and certificate. OpenAI Codex assisted with
+independent checks, the upper-bound argument and drafting.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{RS} C.~C. Rousseau and J. Sheehan, On Ramsey numbers for books,
+\emph{J. Graph Theory} \textbf{2} (1978), 77--87.
+\bibitem{W} W.~J. Wesley, Lower bounds for book Ramsey numbers,
+\emph{Discrete Math.}, journal version of
+\href{https://arxiv.org/abs/2410.03625}{arXiv:2410.03625}.
+\bibitem{CW} S. Chung and W.~J. Wesley, Constructions for nearly diagonal
+book Ramsey numbers, \href{https://arxiv.org/abs/2610.36522v1}{arXiv:2610.36522v1} (2026).
+\end{thebibliography}
+\end{document}
