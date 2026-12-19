@@ -83,5 +83,5 @@ def verify(path):
     sys.exit(0 if ok else 1)
 
 if __name__ == "__main__":
-    p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "testigo_R_B64_B65_N258.json")
+    p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "witness.json")
     verify(p)
