@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nosectiondot,es-noindentfirst]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.9in,top=0.65in,bottom=0.75in,footskip=0.35in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={El número de Ramsey de libros R(B64,B65) es 259},pdfauthor={Juan Luis Linares O.},pdflang={es}}
+\newtheorem*{theorem}{Teorema}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\LARGE El número de Ramsey de libros \(R(B_{64},B_{65})\) es \(259\)}\\[10pt]
+{\large Juan Luis Linares O.}\\[3pt]
+19 de diciembre de 2026\\[2pt]
+{\small Versión en español del 28 de diciembre de 2026}
+\end{center}
+\begin{abstract}
+Damos una coloración en rojo y azul de las aristas de \(K_{258}\) en la que
+por cada arista roja pasan a lo sumo 63 triángulos rojos y por cada arista azul
+pasan a lo sumo 64 triángulos azules. La construcción usa dos bloques circulantes
+de orden \(129=3\cdot43\). Su verificación se reduce a 64
+desigualdades enteras. Junto con la cota superior de Rousseau y
+Sheehan, esto determina \(R(B_{64},B_{65})\).
+\end{abstract}
+
+\section{El resultado y la cota superior}
+Un libro \(B_k\) consta de \(k\) triángulos que comparten una arista, llamada lomo.
+No se exige que las copias sean inducidas. Así, una arista roja es el lomo de un
+\(B_k\) rojo exactamente cuando sus extremos tienen al menos \(k\) vecinos rojos comunes.
+El número de Ramsey \(R(B_s,B_t)\) es el menor \(N\) tal que toda
+coloración en rojo y azul de las aristas de \(K_N\) contiene un \(B_s\) rojo o un \(B_t\) azul.
+
+\begin{theorem}
+\(R(B_{64},B_{65})=259\).
+\end{theorem}
+
+Este es el caso \(n=65\) de la pregunta de si
+\(R(B_{n-1},B_n)=4n-1\) para todo \(n\). Usamos una construcción de dos bloques
+del tipo estudiado por Wesley~\cite{W} y por Chung y Wesley~\cite{CW}.
+La tabla del apéndice A de esta última prepublicación da \(n=65\) como abierto
+en la versión 1. Tratamos solo este valor de \(n\).
+
+\paragraph{Cota superior.}
+Rousseau y Sheehan~\cite{RS} demostraron que \(R(B_{n-1},B_n)\leq 4n-1\).
+Para que la nota sea completa, supongamos que una coloración de \(K_{259}\) evita ambos libros.
+Sea \(d_v\) el grado rojo de \(v\) y \(M\) el número de
+triángulos monocromáticos. Cada triángulo no monocromático tiene exactamente dos
+vértices incidentes con aristas de ambos colores dentro de ese triángulo. Por lo tanto,
+\[
+ M=\binom{259}{3}-\frac12\sum_v d_v(258-d_v).
+\]
+Por cada arista roja pasan a lo sumo 63 triángulos rojos y por cada arista azul
+pasan a lo sumo 64 triángulos azules. Al contar las incidencias con los lomos se obtiene
+\[
+ 3M\leq 64\binom{259}{2}-\frac12\sum_v d_v .
+\]
+Al sustituir y multiplicar por dos se obtiene
+\[
+ \sum_v(d_v-129)(3d_v-386)\leq 0 .
+\]
+Cada sumando es no negativo para \(d_v\) entero, con igualdad solo en
+\(129\). Esto obliga a que la suma de los grados rojos sea \(259\cdot129\), que es impar,
+lo que contradice el lema del apretón de manos.
+
+\section{Un certificado con 258 vértices}
+Sea \(G=\Z/129\Z\), con los residuos representados por \(0,\ldots,128\).
+Se usan los conjuntos siguientes, donde \(\pm S=S\cup(-S)\).
+\begin{align*}
+ A=\pm\{&3,5,6,8,10,11,13,16,17,22,23,26,28,30,31,32,\\
+         &35,38,39,40,42,46,47,48,49,50,51,52,53,57,59,63\},\\
+ B=\{&1,5,6,7,10,12,13,15,16,19,24,25,27,29,30,31,\\
+     &32,33,34,35,36,37,41,42,44,45,46,49,50,51,52,56,\\
+     &57,58,59,61,62,63,64,65,73,74,79,83,87,88,91,95,\\
+     &97,99,100,102,103,106,107,109,110,111,113,120,121,123,126,128\}.
+\end{align*}
+Ambos conjuntos tienen 64 elementos. Sea \(D=G\setminus(A\cup\{0\})\).
+En \(\{0,1\}\times G\), una arista se colorea de rojo exactamente según la regla siguiente.
+Todas las demás aristas son azules.
+\[
+\begin{array}{c|c}
+\text{Extremos}&\text{Condición para rojo}\\ \hline
+(0,x),(0,y)& y-x\in A\\
+(1,x),(1,y)& y-x\in D\\
+(0,x),(1,y)& y-x\in B
+\end{array}
+\]
+Las dos primeras reglas son simétricas. La última está orientada del bloque 0
+al bloque 1, sin importar el orden en que se den los extremos.
+Todo vértice tiene grado rojo \(64+64=128\).
+Para una arista azul, los dos conjuntos de vecinos rojos tienen 128 elementos cada uno
+entre los otros 256 vértices. El principio de inclusión y exclusión muestra que sus
+números de vecinos comunes azules y rojos son iguales.
+
+\paragraph{Aristas entre bloques.}
+Sean \(a,b\) las funciones indicadoras de \(A,B\). Por traslación, consideramos
+\((0,0),(1,s)\). El número de vecinos rojos comunes es
+\[
+ \sum_{t\in G} a(t)b(s-t)+\sum_{t\in G} b(t)\ind_D(t-s)
+ =64-b(s).
+\]
+En efecto, al desarrollar \(\ind_D=1-\ind_{\{0\}}-a\) se cancelan las dos
+convoluciones, pues \(a(-t)=a(t)\). Esto da exactamente 63 páginas
+para un lomo rojo y 64 para un lomo azul.
+
+\paragraph{Aristas dentro de los bloques.}
+Sea \(C_X(d)=\sum_{t\in G}\ind_X(t)\ind_X(t+d)\) y, para \(d\ne0\),
+\[
+ u(d)=64-a(d)-C_A(d)-C_B(d).
+\]
+Al desarrollar \(C_D\) se obtiene \(C_D(d)=C_A(d)+2a(d)-1\).
+Los números de vecinos rojos comunes en los bloques 0 y 1 son entonces
+\(64-a(d)-u(d)\) y \(63+a(d)-u(d)\), respectivamente.
+En cualquiera de los bloques, el número de páginas del mismo color es \(63-u(d)\) en una arista
+roja y \(64-u(d)\) en una arista azul. Falta comprobar que \(u(d)\geq0\).
+
+\section{La comprobación finita y la búsqueda}
+Como \(u(-d)=u(d)\), bastan 64 valores. El siguiente pseudocódigo
+usa indicadores de pertenencia con valores en \(\{0,1\}\).
+\begin{verbatim}
+for d = 1,...,64:
+    u[d] = 64 - [d in A]
+    for X in (A,B):
+        for t in X:
+            u[d] = u[d] - [(t+d) mod 129 in X]
+\end{verbatim}
+Las entradas siguientes están en orden creciente de \(d\) dentro de cada fila.
+\[
+\begin{array}{c|*{16}{c}}
+d &\multicolumn{16}{c}{u(d)}\\ \hline
+ 1\text{--}16&0&1&0&1&1&0&0&0&0&1&0&1&1&1&1&1\\
+17\text{--}32&0&0&0&0&0&0&2&0&1&1&1&0&0&1&1&0\\
+33\text{--}48&0&2&1&1&1&0&0&0&1&1&0&2&0&0&0&0\\
+49\text{--}64&0&0&0&1&0&0&0&2&0&0&1&1&0&1&1&0
+\end{array}
+\]
+Todas las entradas son no negativas. La coloración evita entonces ambos libros,
+lo que demuestra que \(R(B_{64},B_{65})\geq259\) y completa la demostración.
+Como comprobación, los valores \(0,1,2\) aparecen \(36,24,4\) veces, respectivamente.
+Al contar conjuntamente las aristas internas de ambos bloques, cada distancia aporta 129 lomos de cada color. Con las aristas entre bloques incluidas, el censo completo es
+\[
+\begin{array}{c|rrrr|r}
+\text{Páginas}&61&62&63&64&\text{Aristas}\\ \hline
+\text{Rojo}&516&3096&12900&0&16512\\
+\text{Azul}&0&516&3096&13029&16641
+\end{array}
+\]
+
+\paragraph{Búsqueda.}
+El conjunto \(A\) se generó y se eligió con S1N, el sistema de programas
+del propio autor: un generador de conjuntos simétricos de 64 elementos, seguido de un
+puntaje basado en Fourier que estima cuántos \(B\) admisibles existen.
+El conjunto anterior quedó en primer lugar. Con \(A\) fijo, una búsqueda tabú en GPU intercambió
+en cada paso un elemento de \(B\) por otro ajeno a ese conjunto. Sean \(s_d=-u(d)\),
+\(E=\sum_{d=1}^{64}\max(0,s_d)\) y \(Q=\sum_{d=1}^{64}s_d^2\).
+El puntaje de cada cambio fue \(16(8E+Q)+2\sum_{d=1}^{64}w_ds_d\).
+El último término premia la holgura en distancias escogidas. Los pesos se
+calcularon con S1N a partir de un modelo gaussiano de conteo, con el signo de la
+desviación invertido. La configuración ganadora, rotulada \(-18\), usó:
+\begin{verbatim}
+ 0 13 13  0  0 13 13  0 13 13 51  0 34  0  0 13
+34 13 51 34 13 13  0 13 34  0 34  0 34  0 51  0
+ 0 34 13 51  0  0  0 87 77 34 51 34  0 13  0 65
+13  0  0 13 13 13 51 34  0  0 51 34 13  0 34  0
+\end{verbatim}
+El certificado tiene \(E=0\) y \(Q=40\). Para comprobarlo bastan
+los conjuntos de la sección 2. Los archivos adjuntos dan los conjuntos, el grafo rojo
+en formato graph6 y dos programas independientes que examinan directamente las
+\(33\,153\) aristas.
+
+\small
+\paragraph{Herramientas y asistencia computacional.}
+S1N (Sistema Uno Num\'erico) y su lenguaje ternario balanceado S1N-PROG
+son el sistema del propio autor, aún no público. Se usaron para generar
+y clasificar los conjuntos \(A\), calcular los pesos y recontar todos los triángulos.
+La búsqueda de \(B\) corrió en un motor tabú en CUDA sobre una NVIDIA L4.
+Claude ayudó con la regla de puntaje y la verificación. Gemini ayudó
+con la búsqueda en GPU y el certificado. OpenAI Codex ayudó con
+comprobaciones independientes, el argumento de la cota superior y la redacción.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{RS} C.~C. Rousseau y J. Sheehan, On Ramsey numbers for books,
+\emph{J. Graph Theory} \textbf{2} (1978), 77--87.
+\bibitem{W} W.~J. Wesley, Lower bounds for book Ramsey numbers,
+\emph{Discrete Math.}, versión de revista de
+\href{https://arxiv.org/abs/2410.03625}{\mbox{arXiv:2410.03625}}.
+\bibitem{CW} S. Chung y W.~J. Wesley, Constructions for nearly diagonal
+book Ramsey numbers, \href{https://arxiv.org/abs/2610.36522v1}{arXiv:2610.36522v1} (2026).
+\end{thebibliography}
+\end{document}

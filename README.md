@@ -2,6 +2,8 @@
 
 **Juan Luis Linares O.** · 19 December 2026 · Short note and certificate · Licence: CC BY 4.0
 
+Spanish version: Ramsey259_es.pdf (source Ramsey259_es.tex) is the same note in Spanish, and LEEME.md is this page in Spanish.
+
 This package contains an explicit red/blue colouring of the complete graph on 258 vertices in which every red edge lies in
 at most 63 red triangles and every blue edge in at most 64 blue triangles. It has no red B_64 and no blue B_65 (B_k = k
 triangles sharing an edge), so R(B_64, B_65) >= 259. The note `Ramsey259.pdf` also proves the matching upper bound by
